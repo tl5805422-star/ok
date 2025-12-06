@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>클린마스터 | 전문 청소 서비스</title>
+    <meta name="description" content="입주청소, 거주청소, 상가청소, 특수청소까지 믿고 맡길 수 있는 클린마스터">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Noto Sans KR', sans-serif; color:#333; line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+
+        /* 헤더 */
+        header {
+            background:#0a3d62;
+            color:white;
+            padding:15px 0;
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-inner {
+            max-width:1200px;
+            margin:0 auto;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 20px;
+        }
+        .logo { font-size:28px; font-weight:700; }
+        .logo span { color:#3c99dc; }
+        nav ul { display:flex; gap:30px; }
+        nav a { font-weight:500; transition:0.3s; }
+        nav a:hover { color:#3c99dc; }
+        .contact-btn {
+            background:#3c99dc;
+            padding:10px 25px;
+            border-radius:5px;
+            font-weight:500;
+        }
+
+        /* 메인 배너 */
+        .hero {
+            background:linear-gradient(rgba(10,61,98,0.8), rgba(10,61,98,0.8)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+            height:100vh;
+            display:flex;
+            align-items:center;
+            color:white;
+            text-align:center;
+        }
+        .hero-inner {
+            max-width:1200px;
+            margin:0 auto;
+            padding:0 20px;
+        }
+        .hero h1 { font-size:48px; margin-bottom:20px; }
+        .hero p { font-size:20px; margin-bottom:40px; }
+        .btn-primary {
+            background:#3c99dc;
+            color:white;
+            padding:15px 40px;
+            font-size:18px;
+            border-radius:8px;
+            display:inline-block;
+            transition:0.3s;
+        }
+        .btn-primary:hover { background:#1e87c7; transform:translateY(-3px); }
+
+        /* 섹션 공통 */
+        section { padding:100px 0; }
+        .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+        h2 { font-size:36px; text-align:center; margin-bottom:60px; color:#0a3d62; }
+        h2 span { color:#3c99dc; }
+
+        /* 서비스 */
+        .services { background:#f8f9fa; }
+        .service-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+            gap:40px;
+        }
+        .service-item {
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.08);
+            text-align:center;
+            transition:0.3s;
+        }
+        .service-item:hover { transform:translateY(-10px); }
+        .service-item i { font-size:50px; color:#3c99dc; margin-bottom:20px; }
+        .service-item h3 { font-size:24px; margin-bottom:15px; color:#0a3d62; }
+
+        /* 왜 우리를 선택해야 하는가 */
+        .why-us { background:#fff; }
+        .why-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+            gap:40px;
+        }
+        .why-item {
+            text-align:center;
+        }
+        .why-item .icon {
+            width:90px; height:90px; background:#3c99dc; color:white;
+            border-radius:50%; margin:0 auto 20px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:40px;
+        }
+
+        /* 고객 후기 */
+        .testimonials { background:#f8f9fa; }
+        .testimonial-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(350px,1fr));
+            gap:40px;
+        }
+        .testimonial {
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.05);
+        }
+        .testimonial p { font-style:italic; margin-bottom:20px; }
+        .author { font-weight:700; color:#0a3d62; }
+
+        /* 연락처 */
+        .contact { background:#0a3d62; color:white; }
+        .contact-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:60px;
+            align-items:center;
+        }
+        .contact-info h3 { font-size:28px; margin-bottom:30px; }
+        .contact-info p { margin-bottom:15px; font-size:18px; }
+        .contact-info .phone { font-size:26px; font-weight:700; color:#3c99dc; }
+
+        /* 푸터 */
+        footer {
+            background:#0a2333;
+            color:#ccc;
+            text-align:center;
+            padding:40px 0;
+        }
+        footer p { margin-bottom:10px; }
+
+        @media (max-width:768px) {
+            .hero h1 { font-size:36px; }
+            .contact-grid { grid-template-columns:1fr; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header>
+        <div class="header-inner">
+            <h1 class="logo">클린<span>마스터</span></h1>
+            <nav>
+                <ul>
+                    <li><a href="#services">서비스</a></li>
+                    <li><a href="#why-us">왜 우리를</a></li>
+                    <li><a href="#testimonials">고객후기</a></li>
+                    <li><a href="#contact" class="contact-btn">상담신청</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 배너 -->
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>완벽한 청결을 약속드립니다</h1>
+            <p>입주청소 · 거주청소 · 상가청소 · 특수청소까지<br>15년 경력의 전문가가 책임집니다</p>
+            <a href="#contact" class="btn-primary">무료 견적 받기 →</a>
+        </div>
+    </section>
+
+    <!-- 서비스 소개 -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>주요 <span>서비스</span></h2>
+            <div class="service-grid">
+                <div class="service-item">
+                    <i class="fas fa-home"></i>
+                    <h3>입주/이사 청소</h3>
+                    <p>새집처럼 깨끗한 입주청소, 철저한 구석구석 청소로 완벽한 마무리</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-broom"></i>
+                    <h3>거주 청소</h3>
+                    <p>정기청소 및 단기청소, 바쁜 일상 속 청결을 유지해드립니다</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-store"></i>
+                    <h3>상가/오피스 청소</h3>
+                    <p>쾌적한 사업 환경 조성, 전문 장비와 인력으로 최적의 청결 제공</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>특수 청소</h3>
+                    <p>곰팡이 제거, 바닥 왁스코팅, 유리 청소 등 전문 특수 서비스</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 왜 우리를 선택해야 하는가 -->
+    <section id="why-us" class="why-us">
+        <div class="container">
+            <h2>클린마스터를 <span>선택하는 이유</span></h2>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="icon"><i class="fas fa-medal"></i></div>
+                    <h3>15년 이상 경력</h3>
+                    <p>검증된 기술과 노하우로 최고의 결과 보장</p>
+                </div>
+                <div class="why-item">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h3>전문 교육 이수 팀</h3>
+                    <p>정기 교육을 받은 책임감 있는 전문 인력</p>
+                </div>
+                <div class="why-item">
+                    <div class="icon"><i class="fas fa-leaf"></i></div>
+                    <h3>친환경 세제 사용</h3>
+                    <p>인체에 무해한 친환경 인증 세제만 사용</p>
+                </div>
+                <div class="why-item">
+                    <div class="icon"><i class="fas fa-won-sign"></i></div>
+                    <h3>합리적인 가격</h3>
+                    <p>불필요한 비용 없이 투명한 견적 제시</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 고객 후기 -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>고객이 <span>인증</span>합니다</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p>“입주청소 맡겼는데 정말 새집처럼 깨끗해졌어요. 구석구석 꼼꼼하게 해주셔서 너무 만족합니다!”</p>
+                    <div class="author">- 김○○ 고객님 (용산구, 34평 아파트)</div>
+                </div>
+                <div class="testimonial">
+                    <p>“상가 오픈 전 청소 맡겼는데 직원분들이 정말 프로페셔널하시고, 약속시간 딱 맞춰서 끝내주셨어요.”</p>
+                    <div class="author">- 박○○ 대표님 (강남역 상가)</div>
+                </div>
+                <div class="testimonial">
+                    <p>“정기청소 1년째 이용 중인데 매번 만족스러워요. 친환경 세제라 아이 있는 집에서도 안심입니다.”</p>
+                    <div class="author">- 이○○ 고객님 (판교 타운하우스)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>지금 바로 상담하세요</h3>
+                    <p><strong>24시간 상담 가능</strong> · 친절 상담 · 즉시 출발</p>
+                    <p class="phone">1588-XXXX</p>
+                    <p>카카오톡 ID: cleanmaster</p>
+                    <p>운영시간: 08:00 ~ 22:00 (연중무휴)</p>
+                </div>
+                <div>
+                    <a href="tel:1588-XXXX" class="btn-primary" style="font-size:22px; padding:20px 50px;">전화로 상담받기 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="container">
+            <p>㈜클린마스터 | 사업자등록번호: 000-00-00000</p>
+            <p>서울시 전지역 · 경기도 · 인천시 출장 가능</p>
+            <p>© 2025 CleanMaster Co., Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
